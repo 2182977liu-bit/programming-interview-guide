@@ -1,4 +1,4 @@
-# C/C++ 面试八股文完全指南
+# 编程面试八股文完全指南（C/C++ · Java · Python · Go）
 
 > 作者：青松与桑叶 | 每个知识点都有示例代码，跟着敲就能会
 
@@ -15,6 +15,8 @@
 
 和其他项目相比，本教程最大的特点就是"保姆级"——不会跳过任何中间步骤，不会假设你已经懂了什么前置知识。每一个概念都是从零开始讲起，代码里的每一行都有中文注释。如果你是零基础或者基础薄弱，跟着这个教程一步步学下来，面试的时候一定能自信地回答出来。
 
+从 2026 年 12 月起，这个项目不再只服务 C/C++ 岗位：配套题库新增了 **Java、Python、Go** 三个「语言扩展包」，考点从 JavaGuide、interview_python、interview-go 等社区公认的开源题库中筛选，再按本仓库的风格用自己的话重写——同样是大白话讲解、可运行示例、答题脚本四段式。项目也因此更名为「编程面试八股文完全指南」。
+
 ## 你将收获
 
 - 📖 系统掌握 C/C++ 面试高频知识点
@@ -26,6 +28,9 @@
 - 🔧 多线程、网络编程、IO 多路复用等实战技能
 - 📝 真实面试真题 + 标准答案
 - 🚀 从八股文到工程实战的完整知识体系
+- ☕ Java 高频考点：集合、并发、JVM 一条链路讲透
+- 🐍 Python 语言特性：GIL、GC、装饰器、拷贝语义
+- 🐹 Go 并发内核：GPM 调度、channel、逃逸分析
 
 ## 适合谁读
 
@@ -34,6 +39,7 @@
 - 准备 Linux 后端 / 嵌入式 / 系统开发岗位的同学
 - 在校学生，想为秋招/春招做准备
 - 从其他语言转 C++ 或转 Linux 开发的工程师
+- 准备 Java / Python / Go 后端岗位面试的同学（见题库 08～10 模块）
 
 ## 学习路线图
 
@@ -43,7 +49,7 @@ C语言基础 → C++面向对象 → C++进阶 ─┐
                                     ┘
 ```
 
-前三个部分打语言底子，后五个部分是岗位方向：Linux 开发、后端、嵌入式、系统软件都绕不开。
+前三个部分打语言底子，后五个部分是岗位方向：Linux 开发、后端、嵌入式、系统软件都绕不开。Java / Python / Go 三个语言扩展包不占这条路线，直接看下方配套题库的 08～10 模块，按目标岗位取用。
 
 ### 第一部分：C语言基础
 
@@ -130,7 +136,7 @@ C语言基础 → C++面向对象 → C++进阶 ─┐
 - 代码遵循现有风格：可直接编译运行、逐行中文注释；
 - 想先看哪一章，开 Issue 点单即可，会优先排期。
 
-## 配套题库：面试题全解手册（7 模块 · 55 题）
+## 配套题库：面试题全解手册（10 模块 · 88 题）
 
 教程负责把原理讲透，手册负责在面试桌上怎么说。两套内容互为补充：
 
@@ -143,8 +149,13 @@ C语言基础 → C++面向对象 → C++进阶 ─┐
 | 05 C++11 与现代 C++ | 11 | 新特性全景、多线程库、左右值引用、移动语义、完美转发、move/forward、Lambda、仿函数性能、RAII、异常、协程 | [阅读](handbook/05-modern-cpp/README.md) |
 | 06 STL 与容器 | 8 | 容器分类选型、allocator、迭代器失效、map/unordered_map、底层实现、rehash、vector 扩容、emplace_back | [阅读](handbook/06-stl/README.md) |
 | 07 并发与 I/O | 2 | 互斥锁与自旋锁、select/poll/epoll | [阅读](handbook/07-concurrency-io/README.md) |
+| 08 Java 高频核心 | 12 | ==/equals 与 hashCode 契约、Integer 缓存、String 不可变、接口/抽象类、ArrayList/LinkedList、HashMap 与 ConcurrentHashMap、volatile/synchronized、线程池、JVM 内存区域、分代与晋升、双亲委派 | [阅读](handbook/08-java/README.md) |
+| 09 Python 高频核心 | 11 | 传参语义、is/==、深浅拷贝、迭代器/生成器、闭包/装饰器、类变量、三种方法、GIL、GC 三件套、LEGB、下划线命名 | [阅读](handbook/09-python/README.md) |
+| 10 Go 高频核心 | 10 | GPM 调度、CSP/channel、关闭 channel 读写、select、defer、内存逃逸、range 闭包（Go 1.22 分水岭）、map 并发、slice 扩容、组合与接收者 | [阅读](handbook/10-go/README.md) |
 
 每题统一四段结构：**场景还原 → 三句话版本 → 展开讲 → 高频追问**。手册是"答题脚本"，凡是与教程正文重合的知识点（比如 STL 与 [第 3 章 3.1](docs/03-cpp-advanced/stl/README.md)），以教程的展开与推导为准。
+
+08～10 为**语言扩展包**：考点筛选参考 JavaGuide、interview_python、interview-go 等开源项目，正文与示例为本仓库原创重写，每篇文末附来源。跨语言的同构知识点（逃逸分析、分代 GC、装箱缓存陷阱、弱引用破循环）会互相引用对照，多语言读者可以串起来记。
 
 ## 每个知识点包含什么
 
@@ -170,6 +181,27 @@ gcc -Wall -o demo demo.c && ./demo
 g++ -std=c++17 -Wall -o demo demo.cpp && ./demo
 ```
 
+**Java代码（题库 08 模块）：**
+
+```bash
+javac Demo.java   # 编译：生成 Demo.class 字节码（需要 JDK，只装 JRE 没有 javac）
+java Demo         # 运行：JVM 加载字节码执行，类名不带 .class 后缀
+```
+
+**Python代码（题库 09 模块）：**
+
+```bash
+python3 demo.py   # 直接解释执行，无需编译；示例基于 Python 3
+```
+
+**Go代码（题库 10 模块）：**
+
+```bash
+go run demo.go                # 编译并运行一步完成，适合快速验证
+go run -race demo.go          # 开启竞态检测：并发代码提交前务必跑一遍
+go build -gcflags=-m demo.go  # 打印编译器逃逸分析/内联决策（Go 篇第 6 题用到）
+```
+
 **Linux 章节的命令**：在任意 Linux 环境（物理机、容器、WSL）里直接粘贴执行；涉及改系统状态的命令都标注了「只读」或「慎用」。
 
 ## 推荐学习资源
@@ -183,6 +215,10 @@ g++ -std=c++17 -Wall -o demo demo.cpp && ./demo
 7. **《Linux 内核设计与实现》** — 理解调度、内存、文件系统的入口
 8. **man7.org / cppreference.com** — 最权威的在线参考，手册优先于博客
 9. **LeetCode** — 算法题刷题平台，C/C++岗位面试必刷
+10. **[JavaGuide](https://github.com/Snailclimb/JavaGuide)** — Java 面试开源题库标杆，覆盖集合/并发/JVM/Spring（Java 篇考点来源之一）
+11. **[advanced-java](https://github.com/doocs/advanced-java)** — 高并发/分布式/中间件进阶题库，与本仓库数据库、工程章节互补
+12. **[interview_python](https://github.com/taizilongxu/interview_python)** — 经典中文 Python 面试题库（Python 篇主要考点来源）
+13. **[interview-go](https://github.com/lifei6671/interview-go) / [golangFamily](https://github.com/xiaobaiTech/golangFamily)** — Go 面试题集合与知识图谱（Go 篇考点来源）
 
 ## 常见问题
 
@@ -201,6 +237,10 @@ A：语言部分建议按顺序；Linux / 操作系统 / 网络 这几部分可�
 **Q：面试只背这些够吗？**
 
 A：八股文只是面试的一部分，除了基础知识，你还需要刷算法题（LeetCode）、准备项目经验介绍、了解目标公司的技术栈。本教程帮你打牢基础，让你在面试中不会因为基础问题丢分。
+
+**Q：这个教程只适合 C/C++ 岗位吗？**
+
+A：语言基础部分（第一~三部分）是 C/C++ 专属；Linux/操作系统/网络/数据库/工程部分对所有后端岗位通用；题库 08～10 模块分别覆盖 Java/Python/Go 高频考点，按目标岗位取用即可。
 
 **Q：发现错误怎么办？**
 
@@ -223,7 +263,7 @@ A：欢迎提 Issue 或者 Pull Request，我会尽快修正。大家一起完�
 
 ## 致谢
 
-感谢所有开源教程的作者们，是你们的无私分享让学习变得更容易。特别感谢侯捷老师、CSAPP的作者们，你们的著作是这个教程的重要参考。
+感谢所有开源教程的作者们，是你们的无私分享让学习变得更容易。特别感谢侯捷老师、CSAPP的作者们，你们的著作是这个教程的重要参考。语言扩展包站在开源社区的肩膀上：感谢 JavaGuide（Snailclimb）、advanced-java（doocs）、CS-Notes（CyC2018）、interview_python（taizilongxu）、interview-go（lifei6671）、golangFamily（xiaobaiTech）等项目的作者与维护者。
 
 ## 许可证
 
@@ -231,4 +271,4 @@ A：欢迎提 Issue 或者 Pull Request，我会尽快修正。大家一起完�
 
 ## 关于作者
 
-**青松与桑叶** — 一个热爱编程的普通开发者，相信好的教程应该像朋友手把手教你一样，而不是冷冰冰地甩一堆概念。希望这个教程能帮助你在 C/C++ 的学习路上少走弯路，面试顺利拿到心仪的 Offer。
+**青松与桑叶** — 一个热爱编程的普通开发者，相信好的教程应该像朋友手把手教你一样，而不是冷冰冰地甩一堆概念。希望这个教程能帮助你在编程学习与面试的路上少走弯路，顺利拿到心仪的 Offer。
