@@ -91,7 +91,7 @@ C语言基础 → C++面向对象 → C++进阶 ─┐
 | 4.3 | [进程与线程（Linux 视角）](docs/04-linux/03-process-thread/README.md) | fork/exec/wait、僵尸与孤儿、线程模型、CPU 亲和性 | ✅ |
 | 4.4 | [进程间通信](docs/04-linux/04-ipc/README.md) | 管道、消息队列、共享内存、信号量、Unix Socket | ✅ |
 | 4.5 | [Shell 与自动化](docs/04-linux/05-shell/README.md) | 常用脚本、cron、systemd/openrc、日志切割 | ✅ |
-| 4.6 | eBPF 与可观测性 | BPF 虚拟机与验证器、bpftrace/BCC 实战、内核观测原理 | 🚧 |
+| 4.6 | [eBPF 与可观测性](docs/04-linux/06-ebpf/README.md) | BPF 虚拟机与验证器、bpftrace/BCC 实战、内核观测原理 | ✅ |
 
 ### 第五部分：操作系统
 
